@@ -192,7 +192,7 @@ export function SalesPage() {
             }`}
           >
             <Zap className="w-4 h-4" />
-            {pick(lang, 'টুকাই বিক্রি (খুচরা টালি)', 'Quick Tally Sales')}
+            {pick(lang, 'ছোট ছোট বিক্রি', 'Quick Tally Sales')}
           </button>
           <button
             type="button"

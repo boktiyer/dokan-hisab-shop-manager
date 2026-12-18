@@ -181,7 +181,7 @@ export function QuickTallySales() {
         const countStr = formatCount(groupItems.length, lang, settings.useBanglaDigits);
         const noteText =
           lang === 'bn'
-            ? `খুচরা টুকাই বিক্রি (${countStr}টি বিক্রি · ${PAYMENT_METHOD_LABELS[method].bn})`
+            ? `ছোট ছোট বিক্রি (${countStr}টি বিক্রি · ${PAYMENT_METHOD_LABELS[method].bn})`
             : `Quick Tally Sales (${groupItems.length} sales · ${PAYMENT_METHOD_LABELS[method].en})`;
 
         const entry = await db.recordSale({
@@ -212,7 +212,7 @@ export function QuickTallySales() {
       showToast(
         pick(
           lang,
-          `${fmtMoney(totalPostedPoisha)} (${formatCount(unpostedForDate.length, lang, settings.useBanglaDigits)}টি টুকাই বিক্রি) মূল বিক্রির খাতায় যুক্ত হয়েছে।`,
+          `${fmtMoney(totalPostedPoisha)} (${formatCount(unpostedForDate.length, lang, settings.useBanglaDigits)}টি ছোট বিক্রি) মূল বিক্রির খাতায় যুক্ত হয়েছে।`,
           `Posted ${fmtMoney(totalPostedPoisha)} (${unpostedForDate.length} tally sales) to the main sales ledger.`
         )
       );
@@ -279,7 +279,7 @@ export function QuickTallySales() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="bg-white border border-slate-200 rounded-xl p-5">
           <div className="text-xs font-medium text-slate-500">
-            {pick(lang, 'এই দিনের মোট টুকাই বিক্রি', 'Total Quick Tally Sales')}
+            {pick(lang, 'এই দিনের মোট ছোট ছোট বিক্রি', 'Total Quick Tally Sales')}
           </div>
           <div className="mt-1.5 text-2xl sm:text-3xl font-bold text-slate-900 num">
             {fmtMoney(summary.totalPoisha)}
@@ -360,13 +360,13 @@ export function QuickTallySales() {
           <div className="flex items-center gap-2">
             <Zap className="w-4 h-4 text-blue-600" />
             <h2 className="text-base font-semibold text-slate-900">
-              {pick(lang, 'দ্রুত টুকাই বিক্রি লিখুন', 'Quick Add Tally Sale')}
+              {pick(lang, 'ছোট ছোট বিক্রি লিখুন', 'Quick Add Tally Sale')}
             </h2>
           </div>
           <p className="text-xs text-slate-500 mt-1">
             {pick(
               lang,
-              'সারাদিন ১০০–২০০ ছোট বিক্রি দ্রুত টুকে রাখুন—সঙ্গে সঙ্গে মোট হিসাব দেখাবে।',
+              'সারাদিন ১০০–২০০টি ছোট ছোট বিক্রি দ্রুত লিখে রাখুন—সঙ্গে সঙ্গে মোট হিসাব দেখাবে।',
               'Log 100–200 small counter sales fast—your running total updates live.'
             )}
           </p>
@@ -478,7 +478,7 @@ export function QuickTallySales() {
               className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors"
             >
               <Plus className="w-4 h-4" />
-              {pick(lang, '+ টুকাই রাখুন', '+ Add Quick Sale')}
+              {pick(lang, '+ বিক্রি যোগ করুন', '+ Add Quick Sale')}
             </button>
           </form>
         </section>
@@ -488,7 +488,7 @@ export function QuickTallySales() {
           <div className="px-5 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <h2 className="text-base font-semibold text-slate-900">
-                {pick(lang, 'টুকাই বিক্রির তালিকা', 'Quick Tally List')}
+                {pick(lang, 'ছোট ছোট বিক্রির তালিকা', 'Quick Tally List')}
               </h2>
               <span className="px-2 py-0.5 text-xs font-semibold text-blue-700 bg-blue-50 rounded-full num">
                 {formatCount(summary.totalCount, lang, settings.useBanglaDigits)}
@@ -537,7 +537,7 @@ export function QuickTallySales() {
               {summary.totalCount === 0
                 ? pick(
                     lang,
-                    'এই তারিখে এখনো কোনো টুকাই বিক্রি যোগ করা হয়নি। পাশের ফর্ম থেকে প্রথম বিক্রিটি লিখুন।',
+                    'এই তারিখে এখনো কোনো ছোট বিক্রি যোগ করা হয়নি। পাশের ফর্ম থেকে প্রথম বিক্রিটি লিখুন।',
                     'No quick tally sales recorded for this date yet. Add your first sale on the left.'
                   )
                 : pick(
@@ -639,7 +639,7 @@ export function QuickTallySales() {
       {dailyOverviews.length > 1 && (
         <section className="bg-white border border-slate-200 rounded-xl p-5 space-y-3">
           <h3 className="text-sm font-semibold text-slate-900">
-            {pick(lang, 'সাম্প্রতিক দিনের টুকাই হিসাব', 'Recent Days Tally Summary')}
+            {pick(lang, 'সাম্প্রতিক দিনের ছোট ছোট বিক্রির হিসাব', 'Recent Days Tally Summary')}
           </h3>
           <div className="flex flex-wrap gap-2.5">
             {dailyOverviews.map((day) => {

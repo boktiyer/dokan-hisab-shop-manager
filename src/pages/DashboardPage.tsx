@@ -76,7 +76,7 @@ export function DashboardPage() {
             className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors whitespace-nowrap"
           >
             <Zap className="w-4 h-4" />
-            {pick(lang, 'টুকাই বিক্রি', 'Quick Tally')}
+            {pick(lang, 'ছোট ছোট বিক্রি', 'Quick Tally')}
           </button>
           <button
             type="button"
@@ -144,7 +144,7 @@ export function DashboardPage() {
               className="mt-2.5 w-full text-left px-3 py-2 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-xs text-blue-800 font-medium flex items-center justify-between gap-2 transition-colors"
             >
               <span>
-                {pick(lang, 'টুকাই টালিতে আছে:', 'In Quick Tally:')}{' '}
+                {pick(lang, 'ছোট ছোট বিক্রিতে আছে:', 'In Quick Tally:')}{' '}
                 <strong className="num">
                   {formatCount(todayTally.unpostedCount, lang, settings.useBanglaDigits)}
                 </strong>
