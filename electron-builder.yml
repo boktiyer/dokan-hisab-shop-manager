@@ -1,0 +1,42 @@
+# Dokan Hisab — Windows Desktop Distribution Configuration (Electron Builder)
+# Supports Windows 10 and Windows 11 (x64 & ia32)
+# Cloud dependencies and automatic remote updaters are intentionally disabled.
+
+appId: com.dokanhisab.desktop
+productName: Dokan Hisab
+copyright: "Copyright © Dokan Hisab"
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - dist/**/*
+  - electron/dist/**/*
+  - electron/sqlite-schema.sql
+  - package.json
+
+asar: true
+asarUnpack:
+  - "**/better-sqlite3/**"
+
+# Completely disable remote auto-update / cloud publishing
+publish: null
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: "Dokan Hisab Setup.${ext}"
+  requestedExecutionLevel: asInvoker
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Dokan Hisab
+  uninstallDisplayName: Dokan Hisab
+  deleteAppDataOnUninstall: false

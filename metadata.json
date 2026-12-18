@@ -1,0 +1,6 @@
+{
+  "name": "Dokan Hisab",
+  "description": "Offline-first desktop accounting application for Bangladeshi shopkeepers with baki ledger, daily sales, collections, expenses, and local database architecture.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
