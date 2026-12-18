@@ -10,7 +10,11 @@ import type {
   ShopProfile,
   WhatsAppReminderLog,
 } from '../types/accounting';
-import type { LicenseVerificationStatus, ProFeatureId } from '../licensing/licenseTypes';
+import {
+  ALL_PRO_FEATURES,
+  type LicenseVerificationStatus,
+  type ProFeatureId,
+} from '../licensing/licenseTypes';
 import { hasProFeature } from '../licensing/licenseService';
 import { getLocalDatabaseService } from '../db/indexedDbAdapter';
 import type {
@@ -96,12 +100,12 @@ const DEFAULT_SETTINGS: AppSettings = {
 };
 
 const DEFAULT_LICENSE: LicenseVerificationStatus = {
-  plan: 'free',
+  plan: 'pro',
   licenseType: 'free_forever',
   isValid: true,
   tamperDetected: false,
   reason: 'FREE_DEFAULT',
-  enabledFeatures: [],
+  enabledFeatures: [...ALL_PRO_FEATURES],
 };
 
 export function AppProvider({ children }: { children: React.ReactNode }) {

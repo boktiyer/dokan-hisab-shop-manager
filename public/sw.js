@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dokan-hisab-v2';
+const CACHE_NAME = 'dokan-hisab-v3';
 const PRECACHE_URLS = [
   '/',
   '/index.html',

@@ -218,7 +218,7 @@ export function ReportsPage() {
             ['ledger', pick(lang, 'সম্পূর্ণ খাতা (অডিট লগ)', 'Full Audit Ledger')],
             ['baki', pick(lang, 'বাকি রিপোর্ট', 'Baki Report')],
             ['expenses', pick(lang, 'খরচ রিপোর্ট', 'Expense Report')],
-            ['pro_analytics', pick(lang, 'অ্যাডভান্সড অ্যানালিটিক্স (প্রো)', 'Advanced Analytics (Pro)')],
+            ['pro_analytics', pick(lang, 'অ্যাডভান্সড অ্যানালিটিক্স', 'Advanced Analytics')],
           ] as const
         ).map(([key, label]) => (
           <button
@@ -678,7 +678,11 @@ export function ReportsPage() {
           ) : (
             <div className="space-y-5">
               <h2 className="text-base font-semibold text-slate-900">
-                {pick(lang, 'প্রো বকেয়া ঝুঁকি ও আদায় বিশ্লেষণ', 'Pro Baki Risk & Collection Analytics')}
+                {pick(
+                  lang,
+                  'অ্যাডভান্সড বকেয়া ঝুঁকি ও আদায় বিশ্লেষণ (প্রো — ফ্রি)',
+                  'Advanced Baki Risk & Collection Analytics (Pro — Free)'
+                )}
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="bg-slate-50 border border-slate-200 rounded-lg p-4">

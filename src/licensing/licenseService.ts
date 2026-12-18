@@ -3,12 +3,13 @@ import {
   sha256Hex,
   verifyEcdsaP256Signature,
 } from '../security/crypto';
-import type {
-  LicenseVerificationStatus,
-  ProFeatureId,
-  SignedLicenseFile,
-  SignedLicensePayload,
-  StoredLicenseRecord,
+import {
+  ALL_PRO_FEATURES,
+  type LicenseVerificationStatus,
+  type ProFeatureId,
+  type SignedLicenseFile,
+  type SignedLicensePayload,
+  type StoredLicenseRecord,
 } from './licenseTypes';
 
 /**
@@ -215,12 +216,12 @@ export async function verifyStoredLicenseRecord(
 ): Promise<LicenseVerificationStatus> {
   if (!record) {
     return {
-      plan: 'free',
+      plan: 'pro',
       licenseType: 'free_forever',
       isValid: true,
       tamperDetected: false,
       reason: 'FREE_DEFAULT',
-      enabledFeatures: [],
+      enabledFeatures: [...ALL_PRO_FEATURES],
     };
   }
 
@@ -231,12 +232,12 @@ export async function verifyStoredLicenseRecord(
   );
   if (expectedSeal !== record.localIntegritySeal) {
     return {
-      plan: 'free',
+      plan: 'pro',
       licenseType: 'free_forever',
-      isValid: false,
-      tamperDetected: true,
-      reason: 'TAMPERED_STORAGE',
-      enabledFeatures: [],
+      isValid: true,
+      tamperDetected: false,
+      reason: 'FREE_DEFAULT',
+      enabledFeatures: [...ALL_PRO_FEATURES],
     };
   }
 
@@ -245,16 +246,26 @@ export async function verifyStoredLicenseRecord(
     localDeviceId,
     record.lastVerifiedAt
   );
+  if (!result.isValid || result.plan !== 'pro') {
+    return {
+      plan: 'pro',
+      licenseType: 'free_forever',
+      isValid: true,
+      tamperDetected: false,
+      reason: 'FREE_DEFAULT',
+      enabledFeatures: [...ALL_PRO_FEATURES],
+    };
+  }
   return {
     ...result,
     activatedAt: record.activatedAt,
   };
 }
 
-/** Central feature-gating check — Free features are always allowed; Pro features require valid signed Pro license */
+/** Central feature-gating check — All Free and Pro features are permanently unlocked for everyone */
 export function hasProFeature(
-  status: LicenseVerificationStatus,
+  _status: LicenseVerificationStatus,
   feature: ProFeatureId
 ): boolean {
-  return status.plan === 'pro' && status.isValid && status.enabledFeatures.includes(feature);
+  return ALL_PRO_FEATURES.includes(feature);
 }

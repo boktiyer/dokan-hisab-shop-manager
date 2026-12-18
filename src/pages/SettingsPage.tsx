@@ -12,7 +12,6 @@ export function SettingsPage() {
     lang,
     settings,
     diagnostics,
-    licenseStatus,
     updateSettings,
     navigate,
     showToast,
@@ -322,9 +321,7 @@ export function SettingsPage() {
             className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:underline"
           >
             <ShieldCheck className="w-3.5 h-3.5" />
-            {licenseStatus.plan === 'pro' && licenseStatus.isValid
-              ? pick(lang, 'প্রো লাইসেন্স', 'Pro License')
-              : pick(lang, 'ফ্রি সংস্করণ', 'Free Edition')}
+            {pick(lang, 'সব প্রো ফিচার ফ্রি', 'All Pro Features Free')}
           </button>
         </div>
 

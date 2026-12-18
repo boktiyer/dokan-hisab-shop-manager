@@ -374,7 +374,7 @@ export function AuthGatePage() {
             <div className="space-y-4">
               <div className="inline-flex items-center gap-2 text-xs font-semibold text-blue-700">
                 <ShieldCheck className="w-4 h-4" />
-                {pick(lang, '১০০% অফলাইন · ফ্রি সংস্করণ', '100% Offline · Free Edition')}
+                {pick(lang, '১০০% ফ্রি (সব প্রো ফিচারসহ) · অফলাইন', '100% Free (All Pro Included) · Offline')}
               </div>
               <h1 className="text-2xl font-bold text-slate-900 leading-snug">
                 {pick(
@@ -417,8 +417,8 @@ export function AuthGatePage() {
                   <span>
                     {pick(
                       lang,
-                      'মৌলিক সব ফিচার চিরকাল ফ্রি — কোনো লাইসেন্স কী ছাড়াই ব্যবহারযোগ্য',
-                      'Core shop accounting features are free forever—no license required'
+                      'ফ্রি ও প্রো—সকল ফিচার আজীবন সবার জন্য সম্পূর্ণ ফ্রি',
+                      'All Free & Pro features are permanently free for everyone'
                     )}
                   </span>
                 </li>

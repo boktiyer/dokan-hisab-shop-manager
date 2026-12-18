@@ -9,6 +9,14 @@ export type ProFeatureId =
   | 'advanced_analytics'
   | 'multiple_employees';
 
+export const ALL_PRO_FEATURES: ProFeatureId[] = [
+  'advanced_reports',
+  'advanced_pdf_statements',
+  'premium_backup',
+  'advanced_analytics',
+  'multiple_employees',
+];
+
 export interface SignedLicensePayload {
   licenseId: string;
   product: 'Dokan Hisab';

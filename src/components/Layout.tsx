@@ -53,8 +53,8 @@ const NAV_GROUPS: NavGroup[] = [
     ],
   },
   {
-    labelBn: 'ব্যবস্থাপনা ও লাইসেন্স',
-    labelEn: 'Management & License',
+    labelBn: 'ব্যবস্থাপনা ও সেটিংস',
+    labelEn: 'Management & Settings',
     items: [
       { route: 'backup', icon: DatabaseBackup },
       { route: 'shops', icon: Store },
@@ -70,7 +70,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
     route,
     navigate,
     activeShop,
-    licenseStatus,
     lockCurrentShop,
     updateSettings,
     toast,
@@ -93,8 +92,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
     await lockCurrentShop();
   };
 
-  const isPro = licenseStatus.plan === 'pro' && licenseStatus.isValid;
-
   const SidebarContent = (
     <div className="flex flex-col h-full bg-white border-r border-slate-200">
       {/* Brand Title & Active Isolated Shop Header */}
@@ -107,9 +104,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               className="h-10 w-auto object-contain"
             />
             <div className="text-xs text-slate-500 truncate mt-1">
-              {isPro
-                ? pick(lang, 'প্রো সংস্করণ · অফলাইন', 'Pro Edition · Offline')
-                : pick(lang, 'ফ্রি সংস্করণ · অফলাইন', 'Free Edition · Offline')}
+              {pick(lang, '১০০% ফ্রি · সব প্রো ফিচার চালু', '100% Free · All Pro Unlocked')}
             </div>
           </div>
           <button

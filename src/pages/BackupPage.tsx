@@ -314,8 +314,8 @@ export function BackupPage() {
               <h3 className="text-base font-semibold text-slate-900">
                 {pick(
                   lang,
-                  'পাসওয়ার্ড-সুরক্ষিত AES-256 এনক্রিপ্টেড ব্যাকআপ (প্রো)',
-                  'AES-256 Encrypted Password-Protected Backup (Pro)'
+                  'পাসওয়ার্ড-সুরক্ষিত AES-256 এনক্রিপ্টেড ব্যাকআপ (প্রো — ফ্রি)',
+                  'AES-256 Encrypted Password-Protected Backup (Pro — Free)'
                 )}
               </h3>
               <p className="text-xs text-slate-500 mt-0.5">

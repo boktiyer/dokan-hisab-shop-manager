@@ -19,7 +19,7 @@ export const NAV_LABELS: Record<AppRoute, { bn: string; en: string }> = {
   printing: { bn: 'প্রিন্ট ও পিডিএফ', en: 'Print & PDF' },
   backup: { bn: 'ব্যাকআপ ও রিস্টোর', en: 'Backup & Restore' },
   shops: { bn: 'দোকান প্রোফাইল', en: 'Shop Profiles' },
-  license: { bn: 'ফ্রি ও প্রো লাইসেন্স', en: 'Free & Pro License' },
+  license: { bn: 'সকল ফ্রি ও প্রো ফিচার', en: 'All Free & Pro Features' },
   settings: { bn: 'সেটিংস ও নিরাপত্তা', en: 'Settings & Security' },
 };
 
