@@ -1,8 +1,10 @@
-const CACHE_NAME = 'dokan-hisab-v1';
+const CACHE_NAME = 'dokan-hisab-v2';
 const PRECACHE_URLS = [
   '/',
   '/index.html',
   '/manifest.webmanifest',
+  '/logo.png',
+  '/favicon.png',
   '/fonts/kalpurush.ttf',
   '/icons/icon-192.png',
   '/icons/icon-512.png',

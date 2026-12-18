@@ -98,21 +98,18 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const SidebarContent = (
     <div className="flex flex-col h-full bg-white border-r border-slate-200">
       {/* Brand Title & Active Isolated Shop Header */}
-      <div className="px-5 pt-5 pb-4 border-b border-slate-200">
+      <div className="px-5 pt-4 pb-4 border-b border-slate-200">
         <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-lg shrink-0">
-              ৳
-            </div>
-            <div className="min-w-0">
-              <div className="text-base font-bold text-slate-900 leading-tight truncate">
-                {pick(lang, 'দোকান হিসাব', 'Dokan Hisab')}
-              </div>
-              <div className="text-xs text-slate-500 truncate">
-                {isPro
-                  ? pick(lang, 'প্রো সংস্করণ · অফলাইন', 'Pro Edition · Offline')
-                  : pick(lang, 'ফ্রি সংস্করণ · অফলাইন', 'Free Edition · Offline')}
-              </div>
+          <div className="min-w-0">
+            <img
+              src="/logo.png"
+              alt={pick(lang, 'দোকান হিসাব', 'Dokan Hisab')}
+              className="h-10 w-auto object-contain"
+            />
+            <div className="text-xs text-slate-500 truncate mt-1">
+              {isPro
+                ? pick(lang, 'প্রো সংস্করণ · অফলাইন', 'Pro Edition · Offline')
+                : pick(lang, 'ফ্রি সংস্করণ · অফলাইন', 'Free Edition · Offline')}
             </div>
           </div>
           <button
@@ -179,6 +176,19 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </div>
         ))}
       </nav>
+
+      {/* Developer Credit */}
+      <div className="border-t border-slate-200 px-5 py-3 text-xs text-slate-500">
+        <span>{pick(lang, 'ডেভেলপার:', 'Developer:')} </span>
+        <a
+          href="https://boktiyer-hossen-portfolio.vercel.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-semibold text-blue-600 hover:text-blue-700 hover:underline"
+        >
+          Boktiyer Hossen
+        </a>
+      </div>
     </div>
   );
 
@@ -249,9 +259,21 @@ export function Layout({ children }: { children: React.ReactNode }) {
         </header>
 
         {/* Main Page Body */}
-        <main className="flex-1 px-4 sm:px-6 lg:px-8 py-6 pb-24 lg:pb-6 max-w-[1320px] w-full mx-auto">
+        <main className="flex-1 px-4 sm:px-6 lg:px-8 py-6 max-w-[1320px] w-full mx-auto">
           {children}
         </main>
+
+        <footer className="border-t border-slate-200/80 px-4 sm:px-6 lg:px-8 py-4 pb-24 lg:pb-4 text-center text-xs text-slate-500 no-print">
+          <span>{pick(lang, 'ডেভেলপার:', 'Developed by')} </span>
+          <a
+            href="https://boktiyer-hossen-portfolio.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-blue-600 hover:text-blue-700 hover:underline"
+          >
+            Boktiyer Hossen
+          </a>
+        </footer>
       </div>
 
       {/* Mobile Bottom Navigation Bar (App Mode) */}

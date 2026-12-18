@@ -343,17 +343,14 @@ export function AuthGatePage() {
     <div className="min-h-screen bg-slate-50 flex flex-col">
       {/* Minimal Top Bar */}
       <header className="bg-white border-b border-slate-200 px-6 h-16 flex items-center justify-between">
-        <div className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-lg">
-            ৳
-          </div>
-          <div>
-            <div className="text-base font-bold text-slate-900 leading-tight">
-              {pick(lang, 'দোকান হিসাব', 'Dokan Hisab')}
-            </div>
-            <div className="text-xs text-slate-500">
-              {pick(lang, 'ওয়েব ও অফলাইন অ্যাপ অ্যাকাউন্টিং', 'Web & Offline App Accounting')}
-            </div>
+        <div className="flex items-center gap-3">
+          <img
+            src="/logo.png"
+            alt={pick(lang, 'দোকান হিসাব', 'Dokan Hisab')}
+            className="h-10 sm:h-11 w-auto object-contain shrink-0"
+          />
+          <div className="hidden sm:block text-xs text-slate-500 border-l border-slate-200 pl-3">
+            {pick(lang, 'ওয়েব ও অফলাইন অ্যাপ অ্যাকাউন্টিং', 'Web & Offline App Accounting')}
           </div>
         </div>
 
@@ -771,6 +768,18 @@ export function AuthGatePage() {
           </section>
         </div>
       </main>
+
+      <footer className="border-t border-slate-200 bg-white px-6 py-4 text-center text-xs text-slate-500 no-print">
+        <span>{pick(lang, 'ডেভেলপার:', 'Developed by')} </span>
+        <a
+          href="https://boktiyer-hossen-portfolio.vercel.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-semibold text-blue-600 hover:text-blue-700 hover:underline"
+        >
+          Boktiyer Hossen
+        </a>
+      </footer>
     </div>
   );
 }
