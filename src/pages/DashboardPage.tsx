@@ -8,12 +8,14 @@ import {
   Receipt,
   ShoppingBag,
   UserPlus,
+  Zap,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { LEDGER_TYPE_LABELS, pick } from '../i18n/translations';
 import { formatDisplayDate, getTodayISO } from '../utils/dates';
 import { computePeriodSummary } from '../utils/ledgerMath';
 import { formatCount } from '../utils/money';
+import { loadShopTallyItems, summarizeTallyForDate } from '../utils/tallyStorage';
 
 export function DashboardPage() {
   const {
@@ -34,6 +36,12 @@ export function DashboardPage() {
     () => computePeriodSummary(ledgerEntries, today, today),
     [ledgerEntries, today]
   );
+
+  const todayTally = useMemo(() => {
+    if (!activeShop) return null;
+    const items = loadShopTallyItems(activeShop.id);
+    return summarizeTallyForDate(items, today);
+  }, [activeShop, today, ledgerEntries.length]);
 
   const topBakiCustomers = useMemo(
     () =>
@@ -64,10 +72,18 @@ export function DashboardPage() {
         <div className="flex flex-wrap items-center gap-2.5">
           <button
             type="button"
-            onClick={() => navigate('sales')}
+            onClick={() => navigate('sales', { salesTab: 'tally' })}
             className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors whitespace-nowrap"
           >
-            <ShoppingBag className="w-4 h-4" />
+            <Zap className="w-4 h-4" />
+            {pick(lang, 'টুকাই বিক্রি', 'Quick Tally')}
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate('sales', { salesTab: 'voucher' })}
+            className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-slate-800 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors whitespace-nowrap"
+          >
+            <ShoppingBag className="w-4 h-4 text-blue-600" />
             {pick(lang, 'নতুন বিক্রি', 'Record Sale')}
           </button>
           <button
@@ -121,6 +137,23 @@ export function DashboardPage() {
               </strong>
             </span>
           </div>
+          {todayTally && todayTally.unpostedCount > 0 && (
+            <button
+              type="button"
+              onClick={() => navigate('sales', { salesTab: 'tally' })}
+              className="mt-2.5 w-full text-left px-3 py-2 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-xs text-blue-800 font-medium flex items-center justify-between gap-2 transition-colors"
+            >
+              <span>
+                {pick(lang, 'টুকাই টালিতে আছে:', 'In Quick Tally:')}{' '}
+                <strong className="num">
+                  {formatCount(todayTally.unpostedCount, lang, settings.useBanglaDigits)}
+                </strong>
+                {pick(lang, 'টি বিক্রি', ' sales')} (
+                <strong className="num">{fmtMoney(todayTally.unpostedPoisha)}</strong>)
+              </span>
+              <span className="shrink-0 font-semibold">{pick(lang, 'দেখুন →', 'View →')}</span>
+            </button>
+          )}
         </div>
 
         {/* 2. Old Baki Collected Today (Strictly separated) */}

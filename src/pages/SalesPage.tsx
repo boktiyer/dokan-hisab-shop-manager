@@ -1,11 +1,12 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Plus, Printer, RotateCcw } from 'lucide-react';
+import { Plus, Printer, RotateCcw, ShoppingBag, Zap } from 'lucide-react';
 import type { LedgerEntry, PaymentMethod } from '../types/accounting';
 import { useApp } from '../context/AppContext';
 import { PAYMENT_METHOD_LABELS, pick, translateErrorCode } from '../i18n/translations';
 import { addDaysISO, formatDisplayDate, getMonthStartISO, getTodayISO } from '../utils/dates';
 import { computePeriodSummary } from '../utils/ledgerMath';
 import { parseTakaToPoisha, poishaToInputString } from '../utils/money';
+import { QuickTallySales } from '../components/QuickTallySales';
 import { ReverseEntryModal } from '../components/ReverseEntryModal';
 
 function makeSaleKey(): string {
@@ -40,16 +41,23 @@ export function SalesPage() {
   const [formError, setFormError] = useState('');
   const [saving, setSaving] = useState(false);
 
+  // Active Sales section: Quick Daily Tally vs Full Voucher & Baki
+  const [activeSection, setActiveSection] = useState<'tally' | 'voucher'>('tally');
+
   // List filter
   const [periodFilter, setPeriodFilter] = useState<'today' | 'week' | 'month' | 'all'>('today');
   const [reversingEntry, setReversingEntry] = useState<LedgerEntry | null>(null);
 
-  // Prefill from Smart Calculator
+  // Prefill from Smart Calculator or explicit tab intent
   useEffect(() => {
     if (routeIntent?.prefillAmountPoisha) {
       const str = poishaToInputString(routeIntent.prefillAmountPoisha);
+      setActiveSection('voucher');
       setTotalText(str);
       setPaidNowText(str);
+      clearRouteIntent();
+    } else if (routeIntent?.salesTab) {
+      setActiveSection(routeIntent.salesTab);
       clearRouteIntent();
     }
   }, [routeIntent, clearRouteIntent]);
@@ -171,7 +179,41 @@ export function SalesPage() {
 
   return (
     <div className="space-y-6">
-      {/* Period Summary Strip — Separates New Sale Cash from New Sale Baki */}
+      {/* Sales Mode Switcher */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="inline-flex p-1 bg-slate-100 rounded-xl">
+          <button
+            type="button"
+            onClick={() => setActiveSection('tally')}
+            className={`inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap ${
+              activeSection === 'tally'
+                ? 'bg-white text-blue-700 shadow-sm'
+                : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            <Zap className="w-4 h-4" />
+            {pick(lang, 'টুকাই বিক্রি (খুচরা টালি)', 'Quick Tally Sales')}
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveSection('voucher')}
+            className={`inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap ${
+              activeSection === 'voucher'
+                ? 'bg-white text-blue-700 shadow-sm'
+                : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            <ShoppingBag className="w-4 h-4" />
+            {pick(lang, 'ভাউচার ও বাকি বিক্রি', 'Voucher & Baki Sales')}
+          </button>
+        </div>
+      </div>
+
+      {activeSection === 'tally' ? (
+        <QuickTallySales />
+      ) : (
+        <>
+          {/* Period Summary Strip — Separates New Sale Cash from New Sale Baki */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="bg-white border border-slate-200 rounded-xl p-5">
           <div className="text-xs font-medium text-slate-500">
@@ -537,6 +579,8 @@ export function SalesPage() {
       </div>
 
       <ReverseEntryModal entry={reversingEntry} onClose={() => setReversingEntry(null)} />
+        </>
+      )}
     </div>
   );
 }

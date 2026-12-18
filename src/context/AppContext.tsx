@@ -40,6 +40,7 @@ export interface ToastMessage {
 export interface RouteIntent {
   customerId?: string;
   prefillAmountPoisha?: Poisha;
+  salesTab?: 'tally' | 'voucher';
   printDocument?:
     | { kind: 'daily_closing'; date: string }
     | { kind: 'customer_statement'; customerId: string }
